@@ -722,6 +722,33 @@ html[lang="fil"] .hero h1 span {
   opacity: .65;
 }
 
+  /* SHOW / HIDE GALLERY BUTTON */
+#dcl-web-invitation .wi-toggle-wrap {
+  text-align: center;
+  margin: 20px 0 30px;
+}
+
+#dcl-web-invitation .wi-toggle-button {
+  width: min(100%, 420px);
+  padding: 15px 20px;
+  border: 1px solid #c9a45c;
+  background: #c9a45c;
+  color: #080808;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+#dcl-web-invitation .wi-toggle-button:hover {
+  background: #ead4a0;
+}
+
+#dcl-web-invitation #wiGalleryContent[hidden] {
+  display: none !important;
+}
+  
 /* FILTER BUTTONS */
 #dcl-web-invitation .wi-filters {
   display: flex;
@@ -1174,6 +1201,17 @@ html[lang="fil"] .hero h1 span {
       <div class="wi-banner-symbol">✦</div>
     </div>
 
+    <div class="wi-toggle-wrap">
+  <button
+    type="button"
+    id="wiToggleGallery"
+    class="wi-toggle-button"
+    aria-expanded="false"
+    aria-controls="wiGalleryContent">
+    IPAKITA ANG MGA SAMPLE NG DISENYO
+  </button>
+</div>
+<div id="wiGalleryContent" hidden>
     <!-- CATEGORY FILTERS -->
     <div class="wi-filters" id="dclWiFilters">
       <button class="wi-filter active" data-filter="all">All Designs</button>
@@ -1390,8 +1428,8 @@ html[lang="fil"] .hero h1 span {
     A collection of digital invitation concepts showcasing
     creative layouts, visual styles, and event design possibilities.
   </p>
-</div>
-
+</div>  
+</div>  
   </div>
 </section>
 
@@ -1616,6 +1654,27 @@ if (invitationFile) {
 })();
 </script>
 
+<script>
+(function () {
+  const toggleButton = document.getElementById("wiToggleGallery");
+  const galleryContent = document.getElementById("wiGalleryContent");
+
+  if (!toggleButton || !galleryContent) return;
+
+  toggleButton.addEventListener("click", function () {
+    const isHidden = galleryContent.hidden;
+
+    galleryContent.hidden = !isHidden;
+
+    toggleButton.setAttribute("aria-expanded", String(isHidden));
+
+    toggleButton.textContent = isHidden
+      ? "ITAGO ANG MGA SAMPLE NG DISENYO"
+      : "IPAKITA ANG MGA SAMPLE NG DISENYO";
+  });
+})();
+</script>
+  
 <!-- END DON CALEB LEGACY WEB INVITATION -->
 
 <!-- DON CALEB LEGACY - OLD PHOTO PUZZLE -->

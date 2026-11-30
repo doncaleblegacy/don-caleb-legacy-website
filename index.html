@@ -508,6 +508,94 @@ html[lang="fil"] .hero h1 span {
   animation: none;
 }
     
+ 
+/* WEBSITE DESIGN & DEVELOPMENT */
+
+.dcl-webdev {
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(201,164,92,.10),
+      transparent 60%
+    ),
+    #080808;
+}
+
+.dcl-webdev-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 42px;
+}
+
+.dcl-webdev-card {
+  padding: 28px 24px;
+  border: 1px solid rgba(201,164,92,.22);
+  background: linear-gradient(145deg,#151515,#0c0c0c);
+  transition: .3s;
+}
+
+.dcl-webdev-card:hover {
+  transform: translateY(-5px);
+  border-color: #c9a45c;
+}
+
+.dcl-webdev-card span {
+  color: #c9a45c;
+  font-family: Georgia,serif;
+  font-size: 1.2rem;
+}
+
+.dcl-webdev-card h3 {
+  color: #ead4a0;
+  font-family: Georgia,serif;
+  font-weight: 400;
+  font-size: 1.3rem;
+  margin: 14px 0 8px;
+}
+
+.dcl-webdev-card p {
+  color: #aaa39a;
+  font-size: .88rem;
+  margin: 0;
+}
+
+.dcl-webdev-bottom {
+  margin-top: 35px;
+  padding: 35px 25px;
+  text-align: center;
+  border: 1px solid rgba(201,164,92,.3);
+  background: #10100e;
+}
+
+.dcl-webdev-bottom h3 {
+  color: #ead4a0;
+  font-family: Georgia,serif;
+  font-weight: 400;
+  font-size: 1.7rem;
+}
+
+.dcl-webdev-bottom p {
+  color: #aaa39a;
+  margin-bottom: 25px;
+}
+
+@media(max-width:900px) {
+  .dcl-webdev-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px) {
+  .dcl-webdev-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dcl-webdev-bottom {
+    padding: 25px 18px;
+  }
+}
+
   </style>
   <script type="application/ld+json">
 {
@@ -529,7 +617,7 @@ html[lang="fil"] .hero h1 span {
     </a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
     <nav class="navlinks" id="navLinks">
-      <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#dcl-web-invitation">Web Invitation</a><a href="#values">Values</a><a href="#story">Founder Story</a><a href="#dcl-faq">FAQ</a>
+      <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#website-design">Website Design</a><a href="#dcl-web-invitation">Web Invitation</a><a href="#values">Values</a><a href="#story">Founder Story</a><a href="#dcl-faq">FAQ</a>
     </nav>
   </div>
 </header>
@@ -582,7 +670,105 @@ html[lang="fil"] .hero h1 span {
   </div>
 </section>
 
-<section class="section" id="portfolio">
+<!-- DON CALEB LEGACY - WEBSITE DESIGN & DEVELOPMENT -->
+<section class="section dcl-webdev" id="website-design">
+  <div class="container">
+
+    <div class="eyebrow">Website Design & Development</div>
+
+    <h2 class="section-title">
+      Build Your Business<br>
+      <span class="gold">Digital Presence.</span>
+    </h2>
+
+    <p class="section-intro">
+      Establish a professional online presence with thoughtfully
+      designed and developed websites. Don Caleb Legacy creates
+      responsive digital experiences for businesses, professionals,
+      organizations, and individuals.
+    </p>
+
+    <div class="dcl-webdev-grid">
+
+      <article class="dcl-webdev-card">
+        <span>01</span>
+        <h3>Business Websites</h3>
+        <p>
+          Professional websites for businesses, companies,
+          shops, restaurants, and service providers.
+        </p>
+      </article>
+
+      <article class="dcl-webdev-card">
+        <span>02</span>
+        <h3>Portfolio Websites</h3>
+        <p>
+          Showcase professional achievements, creative work,
+          services, and personal branding.
+        </p>
+      </article>
+
+      <article class="dcl-webdev-card">
+        <span>03</span>
+        <h3>Landing Pages</h3>
+        <p>
+          Focused website pages designed to present products,
+          services, campaigns, and business offers.
+        </p>
+      </article>
+
+      <article class="dcl-webdev-card">
+        <span>04</span>
+        <h3>Responsive Web Design</h3>
+        <p>
+          Website layouts designed to work across mobile phones,
+          tablets, laptops, and desktop computers.
+        </p>
+      </article>
+
+      <article class="dcl-webdev-card">
+        <span>05</span>
+        <h3>Website Deployment</h3>
+        <p>
+          Website publishing, hosting configuration,
+          custom domain connection, and launch assistance.
+        </p>
+      </article>
+
+      <article class="dcl-webdev-card">
+        <span>06</span>
+        <h3>Custom Web Solutions</h3>
+        <p>
+          Project-based website functionality such as booking
+          inquiries, online catalogs, and other custom features.
+        </p>
+      </article>
+
+    </div>
+
+    <div class="dcl-webdev-bottom">
+      <h3>Your Business Deserves a Professional Website.</h3>
+
+      <p>
+        Discuss your project requirements and receive a
+        website development proposal based on your needs.
+      </p>
+
+      <a
+        class="btn primary"
+        href="https://wa.me/639567365151?text=Hello%20Don%20Caleb%20Legacy!%20I%20am%20interested%20in%20your%20Website%20Design%20%26%20Development%20service."
+        target="_blank"
+        rel="noopener"
+      >
+        REQUEST A WEBSITE QUOTATION →
+      </a>
+    </div>
+
+  </div>
+</section>
+<!-- END WEBSITE DESIGN & DEVELOPMENT -->
+
+  <section class="section" id="portfolio">
   <div class="container">
     <div class="eyebrow">Selected Work & Visual References</div><h2 class="section-title">A glimpse of what<br><span class="gold">can be created.</span></h2>
     <p class="section-intro">Each project is shaped around its purpose, the people in the photograph, and the story it carries.</p>

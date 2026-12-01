@@ -596,6 +596,34 @@ html[lang="fil"] .hero h1 span {
   }
 }
 
+ 
+/* WEBSITE QUOTATION BUTTON ANIMATION */
+
+.dcl-webdev-bottom a.btn {
+  animation: quotationPulse 2.5s ease-in-out infinite;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.dcl-webdev-bottom a.btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 0 20px rgba(201,164,92,.5);
+}
+
+@keyframes quotationPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(201,164,92,0);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(201,164,92,.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcl-webdev-bottom a.btn {
+    animation: none;
+  }
+}
+ 
   </style>
   <script type="application/ld+json">
 {

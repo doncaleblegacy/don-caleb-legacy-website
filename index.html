@@ -2300,12 +2300,13 @@ if (invitationFile) {
     }
   });
 
-  function closePreview() {
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  }
-
+  
+function closePreview() {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  modalArt.innerHTML = "";
+}
   closeButton.addEventListener("click", closePreview);
 
   modal.addEventListener("click", function (event) {

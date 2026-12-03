@@ -1463,7 +1463,6 @@ html[lang="fil"] .hero h1 span {
   }
 }
 
-
 @media(max-width:600px) {
   #dcl-web-invitation {
     padding: 70px 0;
@@ -1486,20 +1485,35 @@ html[lang="fil"] .hero h1 span {
     height: 360px;
   }
 
+  /* MOBILE INVITATION PREVIEW FIX */
   #dcl-wi-modal {
     padding: 8px;
     align-items: center;
+    justify-content: center;
   }
-#dcl-wi-modal .wi-modal-box {
-  padding: 45px 15px 25px;
-}
 
-#dcl-wi-modal .wi-modal-art {
-  min-height: 400px;
-}
+  #dcl-wi-modal .wi-modal-box {
+    width: 100%;
+    max-height: calc(100dvh - 16px);
+    overflow-y: auto;
+    padding: 45px 10px 15px;
+  }
+
+  #dcl-wi-modal .wi-modal-art {
+    width: 100%;
+    height: 68dvh;
+    max-height: 620px;
+    min-height: 0;
+    margin: 0 auto 12px;
+    overflow: hidden;
+  }
+
   #dcl-wi-modal .wi-modal-art iframe {
+    display: block;
     width: 100%;
     height: 100%;
+    min-width: 0;
+    min-height: 0;
     border: 0;
   }
 }

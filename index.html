@@ -1110,12 +1110,17 @@ html[lang="fil"] .hero h1 span {
   transition: .3s;
 }
 
-#dcl-web-invitation .wi-card:hover {
-  transform: translateY(-7px);
-  border-color: rgba(201,164,92,.5);
-  box-shadow: 0 15px 40px rgba(0,0,0,.35);
-}
 
+#dcl-web-invitation .wi-card:hover {
+  transform:
+    translateX(calc(-50% + var(--wi-x, 0%)))
+    translateZ(var(--wi-depth, 0px))
+    rotateY(var(--wi-rotate, 0deg))
+    scale(var(--wi-scale, 1));
+
+  border-color: #c9a45c;
+}
+  
 #dcl-web-invitation .wi-card[hidden] {
   display: none !important;
 }
@@ -1488,6 +1493,222 @@ html[lang="fil"] .hero h1 span {
     min-height: 400px;
   }
 }
+
+/* =========================================
+   DON CALEB LEGACY - 3D ROLLING CAROUSEL
+========================================= */
+
+#dcl-web-invitation .wi-carousel-shell {
+  position: relative;
+  width: 100%;
+  margin: 45px auto 0;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+#dcl-web-invitation .wi-gallery {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 620px;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+#dcl-web-invitation .wi-card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 38%;
+  height: auto;
+  margin: 0;
+  opacity: 1;
+  visibility: visible;
+  transform-origin: center center;
+  transform:
+    translateX(calc(-50% + var(--wi-x, 0%)))
+    translateZ(var(--wi-depth, 0px))
+    rotateY(var(--wi-rotate, 0deg))
+    scale(var(--wi-scale, 1));
+  transform-style: preserve-3d;
+  transition:
+    transform 0.85s cubic-bezier(.22,1,.36,1),
+    opacity 0.65s ease,
+    filter 0.65s ease,
+    visibility 0.65s;
+  z-index: var(--wi-z, 1);
+  filter: brightness(.65);
+  border: 1px solid rgba(201,164,92,.35);
+  box-shadow: 0 18px 45px rgba(0,0,0,.55);
+}
+
+#dcl-web-invitation .wi-card:hover {
+  border-color: #c9a45c;
+}
+
+#dcl-web-invitation .wi-card.is-offstage {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#dcl-web-invitation .wi-card.is-active {
+  filter: brightness(1.08);
+  border-color: #c9a45c;
+  box-shadow:
+    0 0 25px rgba(201,164,92,.22),
+    0 25px 65px rgba(0,0,0,.65);
+}
+
+#dcl-web-invitation .wi-card[hidden] {
+  display: none !important;
+}
+
+/* Navigation arrows */
+
+#dcl-web-invitation .wi-carousel-arrow {
+  position: absolute;
+  top: 42%;
+  z-index: 30;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid #c9a45c;
+  background: rgba(8,8,8,.85);
+  color: #ead4a0;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: .3s;
+}
+
+#dcl-web-invitation .wi-carousel-arrow:hover {
+  background: #c9a45c;
+  color: #080808;
+  box-shadow: 0 0 22px rgba(201,164,92,.5);
+  transform: scale(1.08);
+}
+
+#dcl-web-invitation .wi-carousel-prev {
+  left: 0;
+}
+
+#dcl-web-invitation .wi-carousel-next {
+  right: 0;
+}
+
+/* Pagination */
+
+#dcl-web-invitation .wi-carousel-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin: 10px auto 0;
+}
+
+#dcl-web-invitation .wi-carousel-dot {
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 50%;
+  background: #555;
+  cursor: pointer;
+  padding: 0;
+  transition: .3s;
+}
+
+#dcl-web-invitation .wi-carousel-dot.active {
+  width: 13px;
+  height: 13px;
+  background: #c9a45c;
+  box-shadow: 0 0 12px rgba(201,164,92,.5);
+}
+
+#dcl-web-invitation .wi-carousel-counter {
+  text-align: center;
+  color: #aaa39a;
+  margin-top: 13px;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+#dcl-web-invitation .wi-carousel-counter span {
+  color: #ead4a0;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  #dcl-web-invitation .wi-gallery {
+    height: 590px;
+  }
+
+  #dcl-web-invitation .wi-card {
+    width: 48%;
+  }
+
+  #dcl-web-invitation .wi-carousel-arrow {
+    width: 45px;
+    height: 45px;
+    font-size: 25px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  #dcl-web-invitation .wi-carousel-shell {
+    margin-top: 25px;
+  }
+
+  #dcl-web-invitation .wi-gallery {
+    height: 525px;
+  }
+
+  #dcl-web-invitation .wi-card {
+    width: 72%;
+  }
+
+  #dcl-web-invitation .wi-art {
+    height: 300px;
+  }
+
+  #dcl-web-invitation .wi-info {
+    padding: 17px;
+  }
+
+  #dcl-web-invitation .wi-info h3 {
+    font-size: 20px;
+  }
+
+  #dcl-web-invitation .wi-carousel-arrow {
+    top: 35%;
+    width: 38px;
+    height: 38px;
+    font-size: 21px;
+  }
+
+  #dcl-web-invitation .wi-carousel-prev {
+    left: -5px;
+  }
+
+  #dcl-web-invitation .wi-carousel-next {
+    right: -5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #dcl-web-invitation .wi-card,
+  #dcl-web-invitation .wi-carousel-arrow,
+  #dcl-web-invitation .wi-carousel-dot {
+    transition: none !important;
+  }
+}
 </style>
 
 <section id="dcl-web-invitation">
@@ -1548,8 +1769,18 @@ html[lang="fil"] .hero h1 span {
       <button class="wi-filter" data-filter="housewarming">Housewarming</button>
     </div>
 
-    <!-- DESIGN GALLERY -->
-    <div class="wi-gallery scroll-stagger" id="dclWiGallery">
+    <!-- 3D ROLLING DESIGN CAROUSEL -->
+<div class="wi-carousel-shell">
+
+  <button
+    type="button"
+    class="wi-carousel-arrow wi-carousel-prev"
+    id="wiCarouselPrev"
+    aria-label="Previous invitation">
+    &#10094;
+  </button>
+
+  <div class="wi-gallery" id="dclWiGallery">
 
       <article class="wi-card" data-category="wedding">
         <div class="wi-art wi-wedding">
@@ -1741,9 +1972,25 @@ html[lang="fil"] .hero h1 span {
         </div>
       </article>
 
-    </div>
+      </div>
 
-    <div class="wi-footer">
+  <button
+    type="button"
+    class="wi-carousel-arrow wi-carousel-next"
+    id="wiCarouselNext"
+    aria-label="Next invitation">
+    &#10095;
+  </button>
+
+</div>
+
+<div class="wi-carousel-pagination" id="wiCarouselPagination"></div>
+
+<div class="wi-carousel-counter" id="wiCarouselCounter">
+  <span>01</span> / 04
+</div>
+
+<div class="wi-footer">
   <h3>A Celebration Worth Sharing.</h3>
   <p>
     A collection of digital invitation concepts showcasing
@@ -1881,28 +2128,128 @@ html[lang="fil"] .hero h1 span {
       date: "LET'S CELEBRATE TOGETHER"
     }
   ];
- // CATEGORY FILTER
-  filters.forEach(function (button) {
-    button.addEventListener("click", function () {
-      const category = button.dataset.filter;
+ 
+// =========================================
+// 3D ROLLING CAROUSEL + CATEGORY FILTER
+// =========================================
 
-      filters.forEach(function (item) {
-        item.classList.remove("active");
-      });
+const gallery = document.getElementById("dclWiGallery");
+const prevButton = document.getElementById("wiCarouselPrev");
+const nextButton = document.getElementById("wiCarouselNext");
+const pagination = document.getElementById("wiCarouselPagination");
+const counter = document.getElementById("wiCarouselCounter");
 
-      button.classList.add("active");
+let activeCards = Array.from(cards);
+let activeIndex = 0;
 
-      cards.forEach(function (card) {
-        const matches =
-          category === "all" ||
-          card.dataset.category === category;
+function renderCarousel() {
+  const total = activeCards.length;
+  if (!total) return;
 
-        card.hidden = !matches;
-      });
-    });
+  activeCards.forEach(function (card, index) {
+    let offset = index - activeIndex;
+
+    if (offset > total / 2) offset -= total;
+    if (offset < -total / 2) offset += total;
+
+    card.hidden = false;
+    card.classList.remove("is-offstage", "is-active");
+
+    if (Math.abs(offset) > 2) {
+      card.classList.add("is-offstage");
+      return;
+    }
+
+    const mobile = window.innerWidth <= 600;
+    const tablet = window.innerWidth <= 900;
+    const step = mobile ? 82 : tablet ? 65 : 65;
+
+    const x = offset * step;
+    const rotate = offset === 0 ? 0 : offset < 0 ? 25 : -25;
+    const scale = offset === 0 ? 1 : Math.abs(offset) === 1 ? 0.88 : 0.72;
+    const depth = offset === 0 ? 80 : Math.abs(offset) === 1 ? -50 : -160;
+
+    card.style.setProperty("--wi-x", x + "%");
+    card.style.setProperty("--wi-rotate", rotate + "deg");
+    card.style.setProperty("--wi-scale", scale);
+    card.style.setProperty("--wi-depth", depth + "px");
+    card.style.setProperty("--wi-z", 10 - Math.abs(offset));
+
+    if (offset === 0) card.classList.add("is-active");
   });
 
-  // PREVIEW DESIGN
+  updatePagination();
+}
+
+function updatePagination() {
+  const totalPages = Math.ceil(activeCards.length / 3);
+  const currentPage = Math.floor(activeIndex / 3);
+
+  pagination.innerHTML = "";
+
+  for (let i = 0; i < totalPages; i++) {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "wi-carousel-dot";
+    dot.setAttribute("aria-label", "Go to page " + (i + 1));
+
+    if (i === currentPage) dot.classList.add("active");
+
+    dot.addEventListener("click", function () {
+      activeIndex = Math.min(i * 3, activeCards.length - 1);
+      renderCarousel();
+    });
+
+    pagination.appendChild(dot);
+  }
+
+  counter.innerHTML =
+    "<span>" + String(currentPage + 1).padStart(2, "0") +
+    "</span> / " + String(totalPages).padStart(2, "0");
+}
+
+function moveCarousel(direction) {
+  if (activeCards.length <= 1) return;
+  activeIndex = (activeIndex + direction + activeCards.length) % activeCards.length;
+  renderCarousel();
+}
+
+prevButton.addEventListener("click", function () {
+  moveCarousel(-1);
+});
+
+nextButton.addEventListener("click", function () {
+  moveCarousel(1);
+});
+
+filters.forEach(function (button) {
+  button.addEventListener("click", function () {
+    const category = button.dataset.filter;
+
+    filters.forEach(function (item) {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    activeCards = Array.from(cards).filter(function (card) {
+      return category === "all" || card.dataset.category === category;
+    });
+
+    cards.forEach(function (card) {
+      card.hidden = !activeCards.includes(card);
+      card.classList.remove("is-offstage", "is-active");
+    });
+
+    activeIndex = 0;
+    renderCarousel();
+  });
+});
+
+renderCarousel();
+window.addEventListener("resize", renderCarousel);
+
+// PREVIEW DESIGN
   section.addEventListener("click", function (event) {
   const previewButton = event.target.closest("[data-preview]");
 

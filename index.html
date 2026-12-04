@@ -1900,37 +1900,50 @@ html[lang="fil"] .hero h1 span {
     transition: none !important;
   }
 }
-  /* FINAL MOBILE INVITATION CARD ADJUSTMENT */
+  
+/* FINAL MOBILE INVITATION CAROUSEL FIX */
 
 @media (max-width: 600px) {
 
+  #dcl-web-invitation .wi-carousel-shell {
+    margin-top: 25px;
+    overflow: visible;
+  }
+
   #dcl-web-invitation .wi-gallery {
-    height: 490px;
+    height: 550px;
+    overflow: visible;
   }
 
   #dcl-web-invitation .wi-card {
+    top: 8px;
     width: 68%;
     max-width: 290px;
-    border-top: 1px solid rgba(201,164,92,.35);
+    height: auto;
+    border: 1px solid rgba(201,164,92,.65);
+    box-sizing: border-box;
   }
 
   #dcl-web-invitation .wi-art {
-    height: 320px;
+    height: 300px;
+    box-sizing: border-box;
   }
 
-  #dcl-web-invitation .wi-art .wi-tag {
-    top: 18px;
-    left: 22px;
-    z-index: 2;
+  #dcl-web-invitation .wi-info {
+    padding: 17px;
   }
 
-  #dcl-web-invitation .wi-art .wi-kicker {
-    margin-top: 18px;
+  #dcl-web-invitation .wi-carousel-arrow {
+    top: 35%;
   }
 
 }
 
 @media (max-width: 380px) {
+
+  #dcl-web-invitation .wi-gallery {
+    height: 550px;
+  }
 
   #dcl-web-invitation .wi-card {
     width: 68%;
@@ -1938,7 +1951,7 @@ html[lang="fil"] .hero h1 span {
   }
 
   #dcl-web-invitation .wi-art {
-    height: 320px;
+    height: 300px;
   }
 
 }

@@ -702,9 +702,7 @@ html[lang="fil"] .hero h1 span {
 .js-scroll-reveal .scroll-stagger.is-visible > *:nth-child(9) {
   transition-delay: 0.72s;
 }
-
-
-/* ABOUT THE BRAND - LOGO FRAME */
+/* ABOUT THE BRAND - CIRCULAR LOGO FRAME */
 .about-mark {
   display: flex;
   align-items: center;
@@ -716,7 +714,7 @@ html[lang="fil"] .hero h1 span {
   padding: 0;
   margin: 0 auto;
   border: 0;
-  aspect-ratio: 1 / 1;
+  border-radius: 50%;
   background: transparent;
   overflow: hidden;
 }
@@ -728,7 +726,8 @@ html[lang="fil"] .hero h1 span {
   object-fit: contain;
   padding: 0;
   background: transparent;
-  mix-blend-mode: screen;
+  border-radius: 50%;
+  mix-blend-mode: normal;
   -webkit-mask-image: none;
   mask-image: none;
 }

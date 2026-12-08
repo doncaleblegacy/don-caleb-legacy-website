@@ -3315,6 +3315,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   <span id="dclMusicLabel">OFF</span>
 </button>
 
+
 <script>
 (function () {
   const audio = document.getElementById("dclBackgroundMusic");
@@ -3323,31 +3324,10 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
   if (!audio || !button || !label) return;
 
-  const targetVolume = 0.18;
   let isOn = false;
-  let animationId = null;
-
-  function fadeVolume(from, to, duration, callback) {
-    if (animationId) cancelAnimationFrame(animationId);
-
-    const startTime = performance.now();
-
-    function animate(now) {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const eased = progress * progress * (3 - 2 * progress);
-
-      audio.volume = from + (to - from) * eased;
-
-      if (progress < 1) {
-        animationId = requestAnimationFrame(animate);
-      } else {
-        animationId = null;
-        if (callback) callback();
-      }
-    }
-
-    animationId = requestAnimationFrame(animate);
-  }
+  let audioContext = null;
+  let gainNode = null;
+  let sourceNode = null;
 
   function updateButton(active) {
     isOn = active;
@@ -3359,33 +3339,81 @@ document.getElementById('year').textContent=new Date().getFullYear();
     );
   }
 
+  function setupAudio() {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) return false;
+
+    if (!audioContext) {
+      audioContext = new AudioContextClass();
+      sourceNode = audioContext.createMediaElementSource(audio);
+      gainNode = audioContext.createGain();
+
+      gainNode.gain.value = 0;
+      sourceNode.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+    }
+
+    return true;
+  }
+
   button.addEventListener("click", async function () {
     if (!isOn) {
-      audio.volume = 0;
-
       try {
+        const hasWebAudio = setupAudio();
+
+        if (hasWebAudio && audioContext.state === "suspended") {
+          await audioContext.resume();
+        }
+
+        if (hasWebAudio) {
+          gainNode.gain.cancelScheduledValues(audioContext.currentTime);
+          gainNode.gain.setValueAtTime(
+            gainNode.gain.value,
+            audioContext.currentTime
+          );
+        }
+
         await audio.play();
         updateButton(true);
-        fadeVolume(0, targetVolume, 3500);
+
+        if (hasWebAudio) {
+          gainNode.gain.linearRampToValueAtTime(
+            0.18,
+            audioContext.currentTime + 3.5
+          );
+        }
       } catch (error) {
-        updateButton(false);
         audio.pause();
-        console.warn("Music playback could not start:", error);
+        updateButton(false);
+        console.error("Music playback error:", error);
       }
     } else {
       updateButton(false);
 
-      const currentVolume = audio.volume;
+      if (gainNode && audioContext) {
+        gainNode.gain.cancelScheduledValues(audioContext.currentTime);
+        gainNode.gain.setValueAtTime(
+          gainNode.gain.value,
+          audioContext.currentTime
+        );
+        gainNode.gain.linearRampToValueAtTime(
+          0,
+          audioContext.currentTime + 2.5
+        );
 
-      fadeVolume(currentVolume, 0, 2500, function () {
+        setTimeout(function () {
+          if (!isOn) {
+            audio.pause();
+            audio.currentTime = 0;
+          }
+        }, 2600);
+      } else {
         audio.pause();
         audio.currentTime = 0;
-      });
+      }
     }
-  });
-
-  audio.addEventListener("ended", function () {
-    updateButton(false);
   });
 })();
 </script>

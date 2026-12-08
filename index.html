@@ -3240,5 +3240,157 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
 })();
 </script>
+  
+<!-- DON CALEB LEGACY - FLOATING MUSIC CONTROL -->
+
+<style>
+#dclMusicToggle {
+  position: fixed;
+  right: 22px;
+  bottom: 82px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 76px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid rgba(201,164,92,.65);
+  border-radius: 30px;
+  background: rgba(8,8,8,.94);
+  color: #ead4a0;
+  font: 600 10px Arial, sans-serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,.35);
+  backdrop-filter: blur(8px);
+  transition: background .25s, border-color .25s,
+              color .25s, transform .25s;
+}
+
+#dclMusicToggle:hover {
+  background: #c9a45c;
+  color: #080808;
+  border-color: #ead4a0;
+  transform: translateY(-2px);
+}
+
+#dclMusicToggle .music-symbol {
+  font-size: 13px;
+  line-height: 1;
+}
+
+@media (max-width: 650px) {
+  #dclMusicToggle {
+    right: 15px;
+    bottom: 76px;
+    min-width: 70px;
+    height: 30px;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #dclMusicToggle {
+    transition: none;
+  }
+}
+</style>
+
+<audio
+  id="dclBackgroundMusic"
+  src="assets/don_caleb_legacy_signature_theme_v3.wav"
+  preload="none"
+  loop
+></audio>
+
+<button
+  id="dclMusicToggle"
+  type="button"
+  aria-label="Turn background music on"
+  aria-pressed="false"
+>
+  <span class="music-symbol">♫</span>
+  <span id="dclMusicLabel">OFF</span>
+</button>
+
+<script>
+(function () {
+  const audio = document.getElementById("dclBackgroundMusic");
+  const button = document.getElementById("dclMusicToggle");
+  const label = document.getElementById("dclMusicLabel");
+
+  if (!audio || !button || !label) return;
+
+  const targetVolume = 0.18;
+  let isOn = false;
+  let animationId = null;
+
+  function fadeVolume(from, to, duration, callback) {
+    if (animationId) cancelAnimationFrame(animationId);
+
+    const startTime = performance.now();
+
+    function animate(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = progress * progress * (3 - 2 * progress);
+
+      audio.volume = from + (to - from) * eased;
+
+      if (progress < 1) {
+        animationId = requestAnimationFrame(animate);
+      } else {
+        animationId = null;
+        if (callback) callback();
+      }
+    }
+
+    animationId = requestAnimationFrame(animate);
+  }
+
+  function updateButton(active) {
+    isOn = active;
+    label.textContent = active ? "ON" : "OFF";
+    button.setAttribute("aria-pressed", String(active));
+    button.setAttribute(
+      "aria-label",
+      active ? "Turn background music off" : "Turn background music on"
+    );
+  }
+
+  button.addEventListener("click", async function () {
+    if (!isOn) {
+      audio.volume = 0;
+
+      try {
+        await audio.play();
+        updateButton(true);
+        fadeVolume(0, targetVolume, 3500);
+      } catch (error) {
+        updateButton(false);
+        audio.pause();
+        console.warn("Music playback could not start:", error);
+      }
+    } else {
+      updateButton(false);
+
+      const currentVolume = audio.volume;
+
+      fadeVolume(currentVolume, 0, 2500, function () {
+        audio.pause();
+        audio.currentTime = 0;
+      });
+    }
+  });
+
+  audio.addEventListener("ended", function () {
+    updateButton(false);
+  });
+})();
+</script>
+
+<!-- END FLOATING MUSIC CONTROL -->
+
 </body>
 </html>

@@ -3325,6 +3325,8 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
   audio.volume = 0.18;
 
+  let userTurnedOff = false;
+
   function updateButton(active) {
     label.textContent = active ? "ON" : "OFF";
     button.setAttribute("aria-pressed", String(active));
@@ -3335,16 +3337,19 @@ document.getElementById('year').textContent=new Date().getFullYear();
   }
 
   async function turnMusicOn() {
+    if (userTurnedOff) return;
+
     try {
       await audio.play();
       updateButton(true);
     } catch (error) {
       updateButton(false);
-      console.log("Autoplay blocked:", error);
+      console.log("Playback waiting for user interaction:", error);
     }
   }
 
   function turnMusicOff() {
+    userTurnedOff = true;
     audio.pause();
     audio.currentTime = 0;
     updateButton(false);
@@ -3354,9 +3359,35 @@ document.getElementById('year').textContent=new Date().getFullYear();
     if (!audio.paused) {
       turnMusicOff();
     } else {
+      userTurnedOff = false;
       turnMusicOn();
     }
   });
+
+  audio.addEventListener("play", function () {
+    updateButton(true);
+  });
+
+  audio.addEventListener("pause", function () {
+    updateButton(false);
+  });
+
+  // Retry playback after the visitor's first interaction.
+  function firstInteraction(event) {
+  if (event.target.closest("#dclMusicToggle")) return;
+
+  if (!userTurnedOff && audio.paused) {
+    turnMusicOn();
+  }
+
+  document.removeEventListener("click", firstInteraction);
+  document.removeEventListener("touchstart", firstInteraction);
+  document.removeEventListener("keydown", firstInteraction);
+}
+
+  document.addEventListener("click", firstInteraction);
+  document.addEventListener("touchstart", firstInteraction);
+  document.addEventListener("keydown", firstInteraction);
 
   updateButton(false);
   turnMusicOn();

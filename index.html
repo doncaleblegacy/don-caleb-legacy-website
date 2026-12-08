@@ -3323,15 +3323,9 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
   if (!audio || !button || !label) return;
 
-  let isOn = false;
-  let audioContext = null;
-  let gainNode = null;
-  let sourceNode = null;
-
   audio.volume = 0.18;
 
   function updateButton(active) {
-    isOn = active;
     label.textContent = active ? "ON" : "OFF";
     button.setAttribute("aria-pressed", String(active));
     button.setAttribute(
@@ -3340,96 +3334,32 @@ document.getElementById('year').textContent=new Date().getFullYear();
     );
   }
 
-  function setupAudio() {
-    const AudioContextClass =
-      window.AudioContext || window.webkitAudioContext;
-
-    if (!AudioContextClass) return false;
-
-    if (!audioContext) {
-      audioContext = new AudioContextClass();
-      sourceNode = audioContext.createMediaElementSource(audio);
-      gainNode = audioContext.createGain();
-
-      gainNode.gain.value = 0;
-      sourceNode.connect(gainNode);
-      gainNode.connect(audioContext.destination);
-    }
-
-    return true;
-  }
-
   async function turnMusicOn() {
     try {
-      const hasWebAudio = setupAudio();
-
-      if (hasWebAudio && audioContext.state === "suspended") {
-        await audioContext.resume();
-      }
-
-      if (hasWebAudio) {
-        gainNode.gain.cancelScheduledValues(audioContext.currentTime);
-        gainNode.gain.setValueAtTime(
-          gainNode.gain.value,
-          audioContext.currentTime
-        );
-      }
-
       await audio.play();
       updateButton(true);
-
-      if (hasWebAudio) {
-        gainNode.gain.linearRampToValueAtTime(
-          0.18,
-          audioContext.currentTime + 3
-        );
-      }
     } catch (error) {
-      audio.pause();
       updateButton(false);
-      console.log("Autoplay blocked or music unavailable:", error);
+      console.log("Autoplay blocked:", error);
     }
   }
 
   function turnMusicOff() {
+    audio.pause();
+    audio.currentTime = 0;
     updateButton(false);
-
-    if (gainNode && audioContext) {
-      gainNode.gain.cancelScheduledValues(audioContext.currentTime);
-      gainNode.gain.setValueAtTime(
-        gainNode.gain.value,
-        audioContext.currentTime
-      );
-
-      gainNode.gain.linearRampToValueAtTime(
-        0,
-        audioContext.currentTime + 2
-      );
-
-      setTimeout(function () {
-        if (!isOn) {
-          audio.pause();
-          audio.currentTime = 0;
-        }
-      }, 2100);
-    } else {
-      audio.pause();
-      audio.currentTime = 0;
-    }
   }
 
   button.addEventListener("click", function () {
-    if (isOn) {
+    if (!audio.paused) {
       turnMusicOff();
     } else {
       turnMusicOn();
     }
   });
 
-  // Attempt automatic playback when the website opens.
-  updateButton(true);
+  updateButton(false);
   turnMusicOn();
-
 })();
 </script>
 

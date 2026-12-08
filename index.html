@@ -3372,6 +3372,27 @@ document.getElementById('year').textContent=new Date().getFullYear();
     updateButton(false);
   });
 
+
+  // Stop music when the visitor leaves the page.
+  function stopMusicWhenLeaving() {
+    if (!audio.paused) {
+      audio.pause();
+    }
+  }
+
+  // Facebook in-app browser and mobile app backgrounding.
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") {
+      stopMusicWhenLeaving();
+    }
+  });
+
+  // Back navigation or page being unloaded.
+  window.addEventListener("pagehide", function () {
+    stopMusicWhenLeaving();
+  });
+
+
   // Retry playback after the visitor's first interaction.
   function firstInteraction(event) {
   if (event.target.closest("#dclMusicToggle")) return;

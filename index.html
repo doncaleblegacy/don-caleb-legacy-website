@@ -911,6 +911,88 @@ html[lang="fil"] .hero h1 span {
 }
 </style>
 
+
+<style id="dcl-minimalist-2027">
+/* DON CALEB LEGACY — MINIMALIST REDESIGN
+   Design layer only. No HTML, ID, class, text, script or SEO tag was changed.
+   One background for the whole page: #080808 (your original --bg). */
+:root{--bg:#080808;--panel:#080808;--panel2:#080808;--line:rgba(201,164,92,.18);--max:980px}
+html,body{background:#080808!important}
+body{line-height:1.8}
+section,.section,.hero,.services,.values,.founder,#about,#dcl-before-after,#dcl-web-invitation,#dcl-puzzle-section,#dcl-faq,footer{background:#080808!important;background-image:none!important}
+.section{padding:120px 0}
+.container{width:min(var(--max),calc(100% - 48px))}
+/* Header: flat, no box around menu/language controls injected by language.js */
+.topbar{background:rgba(8,8,8,.92)!important;border-bottom:1px solid rgba(255,255,255,.05);backdrop-filter:blur(14px)}
+.menu-btn{border:none!important;background:none!important;padding:8px 4px}
+.topbar select,.topbar button{border:none!important;background:transparent!important;box-shadow:none!important}
+/* Hero: no panel, no caption box, image fades into the page */
+.hero{background:#080808!important}
+.hero:after{display:none!important}
+.hero-grid{gap:70px;padding:80px 0}
+.hero-image img{border:none!important;mask-image:linear-gradient(to bottom,black 72%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,black 72%,transparent 100%)}
+.hero-caption{background:transparent!important;border:none!important;padding:0;left:0}
+.scroll-note{left:24px}
+/* Buttons become quiet text links */
+.btn,.btn.primary,.btn.ghost{background:transparent!important;color:var(--cream)!important;border:none!important;border-bottom:1px solid var(--gold)!important;padding:6px 2px!important;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}
+.btn:hover{transform:none!important;color:var(--gold2)!important;background:transparent!important}
+.hero-actions{gap:34px}
+/* About: emblem floats, no frame */
+.about-mark{background:transparent!important;border:none!important;padding:0;min-height:0}
+.about-grid{gap:70px}
+/* Services + Website Design + Values: numbered/plain lists, hairlines only */
+.service-grid,.dcl-webdev-grid,.values-grid{display:block!important;margin-top:56px;border-top:1px solid var(--line)}
+.service-card,.dcl-webdev-card,.value{background:transparent!important;background-image:none!important;border:none!important;border-bottom:1px solid var(--line)!important;min-height:0!important;padding:30px 4px!important;display:grid;grid-template-columns:64px 1fr;column-gap:18px;align-items:baseline;transition:none!important}
+.service-card:hover,.dcl-webdev-card:hover{transform:none!important;border-color:var(--line)!important}
+.service-card h3,.dcl-webdev-card h3{margin:0 0 6px!important}
+.service-card p,.dcl-webdev-card p{grid-column:2}
+.service-number{font-size:1rem}
+.value{grid-template-columns:1fr}
+.value h3{margin:0 0 6px}
+.dcl-webdev-bottom{background:transparent!important;border:none!important;padding:56px 0 0!important;text-align:left!important}
+/* Portfolio: images only, caption is plain text under each */
+.portfolio-grid{gap:64px 36px}
+.work{background:transparent!important;border:none!important}
+.work img{background:#080808!important}
+.work-info{background:transparent!important;padding:18px 2px 0!important}
+/* Before/After: no frame around the comparison */
+#dcl-before-after .ba-frame{border:none!important;box-shadow:none!important;background:#080808!important}
+.ba-label{background:rgba(8,8,8,.65)!important;border:none!important}
+/* Quote / founder */
+.testimonial-note,.quote,.founder-quote{background:transparent!important;border:none!important;box-shadow:none!important}
+.founder-visual{background:transparent!important;border:none!important}
+.founder-visual img{border:none!important}
+/* Web invitations: keep the cards (they ARE the artwork), remove surrounding boxes */
+.wi-banner,.wi-toggle-wrap{background:transparent!important;border:none!important;box-shadow:none!important}
+.wi-toggle-button,.wi-filter{background:transparent!important;border:none!important;border-bottom:1px solid transparent!important;box-shadow:none!important;border-radius:0!important}
+.wi-filter.active{border-bottom-color:var(--gold)!important;color:var(--gold2)!important}
+.wi-info{background:transparent!important;border:none!important}
+.wi-action{background:transparent!important;border:none!important;border-bottom:1px solid var(--gold)!important;border-radius:0!important;color:var(--cream)!important}
+.wi-carousel-arrow{background:transparent!important;border:none!important;box-shadow:none!important}
+.wi-modal-box{background:#080808!important;border:none!important;box-shadow:none!important}
+/* Puzzle: tiles stay, container/stats/buttons lose their boxes */
+.dcl-puzzle-container{background:transparent!important;border:none!important;box-shadow:none!important}
+#dcl-puzzle-stats{background:transparent!important;border:none!important}
+.dcl-puzzle-button{background:transparent!important;border:none!important;border-bottom:1px solid var(--gold)!important;border-radius:0!important;color:var(--cream)!important;box-shadow:none!important}
+#dcl-puzzle-win{background:transparent!important;border:none!important}
+/* FAQ: hairline list */
+#dcl-faq details{background:transparent!important;border:none!important;border-bottom:1px solid var(--line)!important;margin:0!important}
+#dcl-faq details:first-of-type{border-top:1px solid var(--line)}
+#dcl-faq summary{padding:26px 4px!important}
+#dcl-faq .faq-answer{padding:0 4px 28px!important}
+#dcl-faq .faq-cta{background:transparent!important;border:none!important;padding:64px 0 0!important;text-align:left!important}
+/* Footer + floating controls stay functional, just quieter */
+footer{border-top:1px solid var(--line)}
+.wa-float{box-shadow:0 8px 30px rgba(0,0,0,.45)!important}
+#dclMusicToggle{background:rgba(8,8,8,.85)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+@media(max-width:760px){
+ .section{padding:84px 0}
+ .container{width:calc(100% - 44px)}
+ .hero-grid,.about-grid{gap:44px}
+ .service-card,.dcl-webdev-card{grid-template-columns:44px 1fr;padding:26px 2px!important}
+ .navlinks{background:#080808!important;border:none!important;box-shadow:none!important}
+}
+</style>
 </head>
 <body>
 <header class="topbar">

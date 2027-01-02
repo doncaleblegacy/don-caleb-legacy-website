@@ -992,6 +992,42 @@ footer{border-top:1px solid var(--line)}
  .service-card,.dcl-webdev-card{grid-template-columns:44px 1fr;padding:26px 2px!important}
  .navlinks{background:#080808!important;border:none!important;box-shadow:none!important}
 }
+/* FIX: Selected Work mobile + Web Invitation button */
+.portfolio-grid{gap:56px 20px}
+#dcl-web-invitation .wi-toggle-button{
+  color:#ead4a0 !important;
+  background:transparent !important;
+  border:none !important;
+  border-bottom:1px solid #c9a45c !important;
+  padding:10px 4px !important;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  animation:none !important;
+  box-shadow:none !important;
+}
+#dcl-web-invitation .wi-toggle-button:hover{
+  color:#fff !important;
+  background:transparent !important;
+  transform:none !important;
+  box-shadow:none !important;
+}
+@media(max-width:760px){
+  .portfolio-grid{display:block !important;margin-top:44px}
+  .work{
+    width:100% !important;
+    max-width:100% !important;
+    margin:0 0 52px !important;
+    overflow:visible !important;
+  }
+  .work:last-child{margin-bottom:0 !important}
+  .work img,.work:nth-child(n) img{
+    width:100% !important;
+    height:auto !important;
+    max-height:none !important;
+    object-fit:contain !important;
+  }
+  .work-info{padding:16px 2px 0 !important}
+}
 </style>
 </head>
 <body>
